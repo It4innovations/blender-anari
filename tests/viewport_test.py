@@ -28,6 +28,8 @@ parser.add_argument("--device-parameters", default="")
 parser.add_argument("--outdir", required=True)
 parser.add_argument("--blend", default="")
 parser.add_argument("--seconds", type=float, default=2.0)
+parser.add_argument("--camera", action="store_true",
+                    help="Look through the camera of the scene instead of the default view")
 parser.add_argument("--switch-library", default="helide",
                     help="Device which is changed to and back from at the end")
 args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
@@ -86,9 +88,11 @@ def steps():
     scene.cycles.use_preview_denoising = False
     scene.anari_render.device_id = info.id
     scene.anari_render.device_parameters = args.device_parameters
+    if args.camera and scene.camera is not None:
+        area.spaces.active.region_3d.view_perspective = 'CAMERA'
     start = time.time()
     area.spaces.active.shading.type = 'RENDERED'
-    while counts["draw"] < 3 and time.time() - start < 120.0:
+    while counts["draw"] < 3 and time.time() - start < 600.0:
         yield 0.05
     print("VIEWPORT {:s}: started in {:.2f} s".format(args.library, time.time() - start), flush=True)
     yield args.seconds
