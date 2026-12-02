@@ -23,7 +23,7 @@ import zipfile
 
 NAME = "pynari"
 # Has to change with every change of the files: Blender does not replace a wheel of the same version.
-VERSION = "1.4.2.post4"
+VERSION = "1.4.2.post5"
 
 # Platform of Blender, platform tag of the wheel, the module and the libraries: pairs of the name in
 # the wheel and patterns to find the file. A wheel has no symbolic links, so the front-end is stored

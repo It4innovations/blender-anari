@@ -34,7 +34,7 @@ Or from the command line:
 
 ```bat
 "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" --command extension install-file ^
-  -r user_default -e anari_render-0.1.0.zip
+  -r user_default -e anari_render-0.1.1.zip
 ```
 
 ### 2. Add devices
@@ -125,7 +125,7 @@ cd blender-anari
 python3 tools/build_wheel.py --pynari $WS/build/pynari-blender --source $WS/pynari \
   --anari $WS/install/lib --sdk $WS/ANARI-SDK --update-manifest
 blender --command extension build --source-dir anari_render --output-dir dist
-blender --command extension install-file -r user_default -e dist/anari_render-0.1.0.zip
+blender --command extension install-file -r user_default -e dist/anari_render-0.1.1.zip
 ```
 
 `--update-manifest` writes the platform (`linux-x64`) and the wheel of Linux into
@@ -203,7 +203,7 @@ BLENDER=/Applications/Blender.app/Contents/MacOS/Blender
 python3 tools/build_wheel.py --pynari $WS/build/pynari-blender --source $WS/pynari \
   --anari $WS/install/lib --sdk $WS/ANARI-SDK --update-manifest
 $BLENDER --command extension build --source-dir anari_render --output-dir dist
-$BLENDER --command extension install-file -r user_default -e dist/anari_render-0.1.0.zip
+$BLENDER --command extension install-file -r user_default -e dist/anari_render-0.1.1.zip
 ```
 
 `--update-manifest` writes the platform (`macos-arm64`) and the wheel of the Mac into

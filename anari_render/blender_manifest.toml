@@ -5,7 +5,7 @@
 schema_version = "1.0.0"
 
 id = "anari_render"
-version = "0.1.0"
+version = "0.1.1"
 name = "ANARI Render Engine"
 tagline = "Render with ANARI devices such as Barney, VisRTX and OSPRay"
 maintainer = "IT4Innovations, VSB - Technical University of Ostrava"
@@ -27,7 +27,7 @@ copyright = [
   "2009-2026 Intel Corporation",
 ]
 platforms = ["windows-x64"]
-wheels = ["./wheels/pynari-1.4.2.post4-cp313-cp313-win_amd64.whl"]
+wheels = ["./wheels/pynari-1.4.2.post5-cp313-cp313-win_amd64.whl"]
 
 [permissions]
 files = "Read images, volumes and ANARI libraries from disk"

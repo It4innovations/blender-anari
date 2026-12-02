@@ -10,6 +10,7 @@ set -e
 cd "$(dirname "$0")/.."
 . tests/env.sh
 mkdir -p dist
+extension=$(sed -n 's/^version = "\(.*\)"/\1/p' anari_render/blender_manifest.toml)
 for version in ${@:-5.2.1 5.3.0}; do
   BLENDER=$(blender_binary $version)
   export BLENDER_USER_RESOURCES=$B/user-$version
@@ -17,5 +18,5 @@ for version in ${@:-5.2.1 5.3.0}; do
   rm -rf "$BLENDER_USER_RESOURCES/extensions"
   mkdir -p "$BLENDER_USER_RESOURCES"
   limited 120 "$BLENDER" --factory-startup --command extension build --source-dir anari_render --output-dir dist | grep -E "created|rror"
-  limited 120 "$BLENDER" --factory-startup --command extension install-file -r user_default -e dist/anari_render-0.1.0.zip | tail -2
+  limited 120 "$BLENDER" --factory-startup --command extension install-file -r user_default -e dist/anari_render-$extension.zip | tail -2
 done
