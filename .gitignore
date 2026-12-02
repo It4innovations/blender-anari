@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+/anari_render/wheels/*.whl
+/dist/
+temp/

@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 IT4Innovations, VSB - Technical University of Ostrava
+#
+# SPDX-License-Identifier: MIT
+
+schema_version = "1.0.0"
+
+id = "anari_render"
+version = "0.1.0"
+name = "ANARI Render Engine"
+tagline = "Render with ANARI devices such as Barney, VisRTX and OSPRay"
+maintainer = "IT4Innovations, VSB - Technical University of Ostrava"
+type = "add-on"
+tags = ["Render"]
+blender_version_min = "5.2.0"
+license = ["SPDX:MIT", "SPDX:Apache-2.0", "SPDX:BSD-3-Clause"]
+copyright = [
+  "2026 IT4Innovations, VSB - Technical University of Ostrava",
+  "2011-2022 Blender Foundation",
+  "2023-2026 Blender Authors",
+  "2009-2010 Sony Pictures Imageworks Inc., et al.",
+  "2012-2013 Lukas Hosek and Alexander Wilkie",
+  "2013 Inigo Quilez",
+  "2022 Fernando García Liñán",
+  "2024-2026 Ingo Wald",
+  "2016 Wenzel Jakob",
+  "2021-2026 The Khronos Group",
+  "2009-2026 Intel Corporation",
+]
+platforms = ["windows-x64"]
+wheels = ["./wheels/pynari-1.4.2.post4-cp313-cp313-win_amd64.whl"]
+
+[permissions]
+files = "Read images, volumes and ANARI libraries from disk"
+
+[build]
+paths_exclude_pattern = ["__pycache__/", "*.pyc", "/.git/"]
