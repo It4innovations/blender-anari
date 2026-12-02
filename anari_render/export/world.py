@@ -100,8 +100,8 @@ def sun_direction(node):
     longitude = node["sun_rotation"] + 0.5 * math.pi
     direction = np.array([math.cos(latitude) * math.cos(longitude),
                           math.cos(latitude) * math.sin(longitude), math.sin(latitude)])
-    from .material import _texture_mapping
-    tfm = _texture_mapping(node)
+    from .material_math import texture_mapping
+    tfm = texture_mapping(node.values)
     if tfm is None:
         return direction
     tfm = np.asarray(tfm, dtype=np.float64).reshape(3, 4)
